@@ -213,8 +213,19 @@ def tracker_pairs(path: Path) -> set[tuple[str, str]]:
 
 # Legal-form words, compared after norm(): "A/S" is "as", "S.p.A." is "spa".
 LEGAL_FORMS = frozenset(
-    "ab ag aps as asa bv co corp corporation gmbh group holding holdings inc incorporated "
-    "kg limited llc llp ltd nv oy oyj plc pte pty pvt sa sarl sas se spa srl".split()
+    "ab ag aps as asa bv co corp corporation cp gmbh group holding holdings inc incorporated "
+    "jsc kg limited llc llp ltd mtv nv oy oyj plc pte pty pvt sa sarl sas se spa srl tnhh".split()
+)
+
+# Leading Vietnamese legal prefixes stripped only for Rule 8's loose company_key() matching.
+LEADING_LEGAL_PREFIXES = (
+    ("cong", "ty"),
+    ("co", "phan"),
+    ("tap", "doan"),
+    ("cty",),
+    ("tnhh",),
+    ("mtv",),
+    ("cp",),
 )
 
 # A trailing country name, as a portal or tracker writes it: "Acme Denmark".
@@ -252,7 +263,7 @@ COUNTRIES = sorted(
             "Vatican City, Venezuela, Vietnam, Yemen, Zambia, Zimbabwe, "
             "Belgique, België, Danmark, Deutschland, Eesti, España, Italia, Magyarország, "
             "Nederland, Norge, Österreich, Polska, Schweiz, Suisse, Suomi, Sverige, "
-            "KSA, UAE, UK, US, USA"
+            "KSA, UAE, UK, US, USA, Việt Nam, Viet Nam, VN"
         ).split(", ")
     ),
     key=len,
@@ -260,21 +271,42 @@ COUNTRIES = sorted(
 )
 
 
+def _company_word(word: str) -> str:
+    """Fold accents and Vietnamese đ/Đ inside company_key() for Rule 8 matching."""
+    folded = unicodedata.normalize("NFKD", norm(word).replace("đ", "d"))
+    return "".join(ch for ch in folded if not unicodedata.combining(ch))
+
+
 def company_key(name) -> str:
-    """norm() of a company name without its trailing legal forms or country.
+    """norm() of a company name without its leading/trailing legal forms or country.
 
     A portal writes "Acme" where the tracker holds "Acme A/S" or "Acme Denmark
-    GmbH". Only rank.md rule 8's marker matches on this: a false match adds a
-    marker, while the company+role exclusion hides jobs, so that keeps norm().
+    GmbH", or "VNG" where the tracker holds "Công ty Cổ phần VNG". Only rank.md
+    rule 8's marker matches on this: a false match adds a marker, while the
+    company+role exclusion hides jobs, so that keeps norm().
     A name is never stripped to nothing ("Group" stays "group").
     """
-    words = [word for word in map(norm, str(name or "").split()) if word]
+    words = [word for word in map(_company_word, str(name or "").split()) if word]
+    # Strip leading Vietnamese legal prefixes while keeping at least one core token.
+    while len(words) > 1:
+        prefix = next(
+            (p for p in LEADING_LEGAL_PREFIXES if len(words) > len(p) and tuple(words[:len(p)]) == p),
+            None,
+        )
+        if not prefix:
+            break
+        del words[:len(prefix)]
     while len(words) > 1:
         if words[-1] in LEGAL_FORMS:
             words.pop()
             continue
         country = next(
-            (c for c in COUNTRIES if len(words) > len(c) and tuple(words[-len(c):]) == c), None
+            (
+                c
+                for c in COUNTRIES
+                if len(words) > len(c) and tuple(words[-len(c):]) == tuple(_company_word(w) for w in c)
+            ),
+            None,
         )
         if not country:
             break

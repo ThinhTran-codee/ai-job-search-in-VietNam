@@ -43,22 +43,55 @@ from pathlib import Path
 
 DATA_FILE = Path(__file__).parent / "salary_data.json"
 
-# Common Nordic <-> anglicized spelling variants
+# Common Nordic & Vietnamese <-> anglicized spelling variants
 SPELLING_VARIANTS = {
     "ø": "o", "æ": "ae", "å": "aa",
     "ö": "o", "ä": "ae", "ü": "u",
     "þ": "th", "ð": "d",
+    "đ": "d",
 }
 
-# Legal suffixes and noise to strip when matching company names
+# Legal suffixes/prefixes and noise to strip when matching company names
+# (applied strictly at match time; raw company names in salary_data.json are preserved)
 STRIP_PATTERNS = [
     r"\ba/s\b", r"\baps\b", r"\bi/s\b", r"\bp/s\b", r"\bk/s\b",
     r"\bivs\b", r"\bamba\b", r"\ba\.m\.b\.a\.?\b",
+    r"\bcông\s+ty\b", r"\bcong\s+ty\b", r"\bcty\b",
+    r"\bcổ\s+phần\b", r"\bco\s+phan\b", r"\btập\s+đoàn\b", r"\btap\s+doan\b",
+    r"\btnhh\b", r"\bmtv\b", r"\bcp\b", r"\bjsc\b",
+    r"\bco\.?\s*,?\s*ltd\.?\b", r"\bltd\.?\b",
     r"\(vg\)", r"\(.*?\)",  # (VG) and other parentheticals
     r"\bdanmark\b", r"\bdenmark\b", r"\bscandinavia\b", r"\bnordic\b",
+    r"\bviệt\s+nam\b", r"\bviet\s+nam\b", r"\bvietnam\b",
     r"\bgroup\b", r"\bholding\b",
     r",\s*.*$",  # everything after comma (sub-entities)
 ]
+
+# Vietnam city alias normalization for --city filtering
+VN_CITY_ALIASES = {
+    "hcm": "ho chi minh",
+    "hcmc": "ho chi minh",
+    "tphcm": "ho chi minh",
+    "tp hcm": "ho chi minh",
+    "ho chi minh": "ho chi minh",
+    "sai gon": "ho chi minh",
+    "saigon": "ho chi minh",
+    "thu duc": "ho chi minh",
+    "hn": "ha noi",
+    "hanoi": "ha noi",
+    "ha noi": "ha noi",
+    "dn": "da nang",
+    "danang": "da nang",
+    "da nang": "da nang",
+    "hp": "hai phong",
+    "haiphong": "hai phong",
+    "hai phong": "hai phong",
+    "ct": "can tho",
+    "cantho": "can tho",
+    "can tho": "can tho",
+    "hue": "thua thien hue",
+    "thua thien hue": "thua thien hue",
+}
 
 
 def fail_data_error(message):
@@ -191,13 +224,30 @@ def load_data():
 
 def normalize(s):
     """Normalize string for robust fuzzy matching."""
-    s = unicodedata.normalize("NFC", s.casefold()).strip()
+    raw = unicodedata.normalize("NFC", s.casefold()).strip()
+    stripped = raw
     for pat in STRIP_PATTERNS:
-        s = re.sub(pat, "", s)
-    return "".join(
-        char for char in s
+        stripped = re.sub(pat, "", stripped)
+    result = "".join(
+        char for char in stripped
         if char.isalnum() or unicodedata.category(char).startswith("M")
     )
+    if result:
+        return result
+    # Never strip a company name to empty (e.g. a literal "Vietnam" or "Group")
+    return "".join(
+        char for char in raw
+        if char.isalnum() or unicodedata.category(char).startswith("M")
+    )
+
+
+def canonicalize_city(city):
+    """Normalize a city string and fold common Vietnam aliases for --city matching."""
+    s = anglicize(unicodedata.normalize("NFC", str(city or "")))
+    s = re.sub(r"^(?:tp\.?|thanh pho|tinh)\s+", "", s.strip())
+    s = re.sub(r"\b(?:city|province|vietnam|viet nam)\b", "", s)
+    s = re.sub(r"[^a-z0-9]+", " ", s).strip()
+    return VN_CITY_ALIASES.get(s, s)
 
 
 def anglicize(s):
@@ -315,7 +365,14 @@ def search_company(data, query, city=None):
         if city:
             city_lower = city.lower()
             entry_city = (entry.get("city") or "").lower()
-            if city_lower not in entry_city and anglicize(city_lower) not in anglicize(entry_city):
+            c_query = canonicalize_city(city)
+            c_entry = canonicalize_city(entry_city)
+            alias_match = bool(c_query and c_entry and (c_query == c_entry or c_query in c_entry))
+            if (
+                not alias_match
+                and city_lower not in entry_city
+                and anglicize(city_lower) not in anglicize(entry_city)
+            ):
                 continue
 
         score = match_score_optimized(q_norm, q_ang, q_words_set, q_words_ang_set, query, entry["company"])
