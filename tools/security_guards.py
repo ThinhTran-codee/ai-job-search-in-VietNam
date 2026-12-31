@@ -82,6 +82,11 @@ errors: list[str] = []
 # an entry must add it here too - that is the point: the diff shows both.
 ALLOWED_PERMISSIONS = {
     "Skill(job-application-assistant)",
+    # Vietnam Adaptation Batch 1 portal CLIs (pre-approved per /add-portal Step 5;
+    # keep in lockstep with .claude/settings.json).
+    "Bash(bun run .agents/skills/linkedin-search/cli/src/cli.ts:*)",
+    "Bash(bun run .agents/skills/itviec-search/cli/src/cli.ts:*)",
+    "Bash(bun run .agents/skills/vietnamworks-search/cli/src/cli.ts:*)",
     # No portal CLI ships here (they live in ai-job-search-dev/community-portals),
     # and no blanket Bash(bun run:*), which pre-approved `bun run <any file>`.
     # A fork's portal is pre-approved only inside its own skill (_own_cli_grant);

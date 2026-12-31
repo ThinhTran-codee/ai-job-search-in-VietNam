@@ -34,25 +34,24 @@ This file tracks how `ThinhTran-codee/ai-job-search-in-VietNam` relates to upstr
 - All `.claude/commands/*.md` and `.claude/agents/*.md`
 - `.claude/skills/job-application-assistant/{01,02,05,06,07,08,09,10}-*.md`
 
-### 2.2. Upstream Files Modified (Planned Minimal-Touch Surface)
-*Status as of Phase 0: **None modified yet.** Every planned modification below will be recorded with exact commit/reason as phases are implemented.*
+### 2.2. Upstream Files Modified (Minimal-Touch Surface)
 
-| Upstream File | Planned Touch (Phase) | Rationale |
+| Upstream File | Status & Touch (Phase) | Rationale |
 |---|---|---|
-| `AGENTS.md` | +3-line pointer to `.vietnam/README.md` (Phase 3) | Ensure every agent runtime discovers the Vietnam bilingual layer at session start. |
-| `.claude/skills/job-application-assistant/03-writing-style.md` | +2-line pointer to `.vietnam/context/vn-writing-style.md` (Phase 3) | Loaded automatically by `/apply` Step 2 & Step 3 (`application-reviewer`). |
-| `.claude/skills/job-application-assistant/04-job-evaluation.md` | +2-line pointer to `.vietnam/evaluation/` & `.vietnam/context/vn-job-evaluation.md` (Phase 3) | Loaded automatically by `/rank`, `/apply` Step 1 & Step 3, and `/interview`. |
-| `.claude/skills/job-scraper/search-queries.md` | Vietnam board notes & WebSearch fallback placeholders (Phase 2) | Keep TopCV / TopDev / Glints covered via WebSearch fallback while preserving placeholders. |
-| `.claude/settings.json` & `tools/security_guards.py` | Per-portal `Bash(bun run .agents/skills/<name>/cli/src/cli.ts:*)` allowlist entries (Phase 2) | Required by `/add-portal` and enforced by `tools/security_guards.py`. |
-| `salary_lookup.py` & `tools/rank_state.py` | Additive Vietnamese normalization & legal-form/city aliases (Phase 3) | Preserve raw company names and all upstream weights/tests. |
-| `README.md` | Community Vietnam Adaptation overview & private-clone guide (Phase 4) | Entry point for community users. |
+| `.claude/skills/job-scraper/search-queries.md` | **Applied (Phase 2)** — Added Vietnam installed portal list & WebSearch fallback boards (TopCV, TopDev, Glints, CareerViet), keeping all `[YOUR_...]` placeholders intact | Document Batch 1 CLIs and compliant WebSearch fallbacks for `/scrape`. |
+| `.claude/settings.json` & `tools/security_guards.py` | **Applied (Phase 2)** — Added 3 per-portal `Bash(bun run .agents/skills/<name>/cli/src/cli.ts:*)` allowlist entries (`linkedin-search`, `itviec-search`, `vietnamworks-search`) in lockstep | Required by `/add-portal` Step 5 and enforced by `tools/security_guards.py`. |
+| `AGENTS.md` | Planned (Phase 3) — +3-line pointer to `.vietnam/README.md` | Ensure every agent runtime discovers the Vietnam bilingual layer at session start. |
+| `.claude/skills/job-application-assistant/03-writing-style.md` | Planned (Phase 3) — +2-line pointer to `.vietnam/context/vn-writing-style.md` | Loaded automatically by `/apply` Step 2 & Step 3 (`application-reviewer`). |
+| `.claude/skills/job-application-assistant/04-job-evaluation.md` | Planned (Phase 3) — +2-line pointer to `.vietnam/evaluation/` & `.vietnam/context/vn-job-evaluation.md` | Loaded automatically by `/rank`, `/apply` Step 1 & Step 3, and `/interview`. |
+| `salary_lookup.py` & `tools/rank_state.py` | Planned (Phase 3) — Additive Vietnamese normalization & legal-form/city aliases | Preserve raw company names and all upstream weights/tests. |
+| `README.md` | Planned (Phase 4) — Community Vietnam Adaptation overview & private-clone guide | Entry point for community users. |
 
 ### 2.3. Vietnam-Specific Additive Extensions (Isolated from Upstream)
-- `docs/ARCHITECTURE_AUDIT.md`, `docs/VIETNAM_GAP_ANALYSIS.md`, `UPSTREAM_COMPATIBILITY.md` (Phase 0)
-- `templates/cv/vn-moderncv/`, `templates/cover_letters/vn-cover/` (Phase 1 — official `/add-template` extension point)
-- `.agents/skills/{linkedin-search,itviec-search,vietnamworks-search}/` (Phase 2 — official portal auto-discovery)
+- `docs/ARCHITECTURE_AUDIT.md`, `docs/VIETNAM_GAP_ANALYSIS.md`, `UPSTREAM_COMPATIBILITY.md` (Phase 0 — committed `a6d7ae5`)
+- `templates/cv/vn-moderncv/`, `templates/cover_letters/vn-cover/`, `tests/test_vn_templates.py` (Phase 1 — committed `c290618`)
+- `.agents/skills/{linkedin-search,itviec-search,vietnamworks-search}/`, `docs/PORTAL_SUPPORT_MATRIX.md` (Phase 2)
 - `.vietnam/{README.md,context/,evaluation/,reference/}` (Phase 3 — isolated from `.claude/skills/job-application-assistant/` numbering)
-- `.github/workflows/vn-community-guards.yml` and `tests/test_vn_*.py` (Phase 1–4)
+- `.github/workflows/vn-community-guards.yml` and `tests/test_vn_*.py` (Phase 3–4)
 
 ---
 

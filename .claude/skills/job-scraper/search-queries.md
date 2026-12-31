@@ -12,11 +12,17 @@ The `site:` query templates in this file are the **WebSearch fallback** — for 
 
 ## Search Sites
 
-Primary (your market's job boards - scaffold one with `/add-portal`):
-- **[YOUR_JOB_BOARD]** - your market's largest general job board
-- **linkedin.com/jobs** - LinkedIn job listings (filter: [YOUR_COUNTRY] / [YOUR_CITY]); also covered by the community `linkedin-search` CLI once installed
-- **[YOUR_INDUSTRY_JOB_BOARD]** - a niche/industry board for your field (optional)
-- **[YOUR_ADDITIONAL_JOB_BOARD]** - another major board for your market (optional)
+Primary (installed portal CLIs under `.agents/skills/` — auto-discovered by `/scrape`):
+- **vietnamworks.com** (`vietnamworks-search` CLI) - nationwide Vietnam board across 63+ provinces/cities (IT/Tech and general industries)
+- **itviec.com** (`itviec-search` CLI) - Vietnam IT/Tech specialist board (Hanoi, Ho Chi Minh City, Da Nang, Others; live queries require a Vietnam IP)
+- **linkedin.com/jobs** (`linkedin-search` CLI) - LinkedIn public listings (filter: `[YOUR_CITY], Vietnam` or `Vietnam`)
+- **[YOUR_JOB_BOARD]** - optional additional board for your sector (scaffold with `/add-portal`)
+
+WebSearch fallback boards (do **not** scrape directly via CLI — WAF/Cloudflare or `robots.txt` restrictions):
+- **topcv.vn** (`site:topcv.vn/viec-lam`) - Cloudflare 403 WAF; use WebSearch fallback only
+- **topdev.vn** (`site:topdev.vn/detail-jobs`) - Cloudflare 503 challenge; use WebSearch fallback only
+- **glints.com/vn** (`site:glints.com/vn/opportunities/jobs`) - `robots.txt` disallows explore search URLs; use WebSearch fallback only
+- **careerviet.vn** (`site:careerviet.vn/vi/tim-viec-lam`) - deferred to Batch 2; use WebSearch fallback until detail-page compliance is verified
 
 Secondary (company career pages via Google):
 - Direct Google searches with `site:` filters for known target companies
