@@ -1,0 +1,52 @@
+# Vietnam Community Repo Guards (separate from upstream ci.yml to avoid merge conflicts).
+#
+# Gated strictly to the public community repository so downstream users who clone
+# this repo into a private repository for personal job hunting can run `/setup`
+# without failing CI on placeholder checks.
+
+name: Vietnam Community Guards
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vn-community-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  community-guards:
+    name: Placeholder integrity & PII guards (community repo)
+    if: github.repository == 'ThinhTran-codee/ai-job-search-in-VietNam'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Run Vietnam community placeholder & PII guards
+        run: python tools/check_vn_community.py
+      - name: Verify community guard tests & VN market intelligence tests
+        run: python -m unittest tests/test_vn_community_guards.py tests/test_vn_market_intelligence.py -v
+
+  vn-latex-smoke:
+    name: Vietnamese LaTeX & ATS Unicode smoke test
+    if: github.repository == 'ThinhTran-codee/ai-job-search-in-VietNam'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compile and ATS-verify Vietnamese & English templates in TeX Live
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/workspace" -w /workspace texlive/texlive:latest \
+            bash -eu -c "apt-get update -qq && apt-get install -y -qq --no-install-recommends poppler-utils python3 >/dev/null && python3 -m unittest tests/test_vn_templates.py -v"
