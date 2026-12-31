@@ -17,3 +17,5 @@ To prevent duplication and configuration drift across different AI agent framewo
    - Do not duplicate these rules or specifications. Treat `.claude/` files as the single source of truth.
 3. **Portal Search Skills:**
    - Job-portal search CLIs are installed under `.agents/skills/` in the portable Agent Skills format (with a `SKILL.md` per portal). None ship with this repo: copy them in from [community-portals](https://github.com/ai-job-search-dev/community-portals). Codex and Antigravity discover these automatically; the `/scrape` workflow in [.claude/skills/job-scraper/](.claude/skills/job-scraper/) orchestrates them.
+4. **Vietnam Market Adaptation Layer:**
+   - Vietnam-specific market context, evaluation guidance, Vietnamese writing conventions, and nationwide reference data live under [.vietnam/](.vietnam/README.md) (English-first architecture, bilingual VI/EN output, single candidate profile source of truth). Read [.vietnam/README.md](.vietnam/README.md) when working on Vietnam-based job postings or Vietnamese-language application documents.

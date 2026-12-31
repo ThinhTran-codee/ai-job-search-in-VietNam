@@ -40,10 +40,10 @@ This file tracks how `ThinhTran-codee/ai-job-search-in-VietNam` relates to upstr
 |---|---|---|
 | `.claude/skills/job-scraper/search-queries.md` | **Applied (Phase 2)** — Added Vietnam installed portal list & WebSearch fallback boards (TopCV, TopDev, Glints, CareerViet), keeping all `[YOUR_...]` placeholders intact | Document Batch 1 CLIs and compliant WebSearch fallbacks for `/scrape`. |
 | `.claude/settings.json` & `tools/security_guards.py` | **Applied (Phase 2)** — Added 3 per-portal `Bash(bun run .agents/skills/<name>/cli/src/cli.ts:*)` allowlist entries (`linkedin-search`, `itviec-search`, `vietnamworks-search`) in lockstep | Required by `/add-portal` Step 5 and enforced by `tools/security_guards.py`. |
-| `AGENTS.md` | Planned (Phase 3) — +3-line pointer to `.vietnam/README.md` | Ensure every agent runtime discovers the Vietnam bilingual layer at session start. |
-| `.claude/skills/job-application-assistant/03-writing-style.md` | Planned (Phase 3) — +2-line pointer to `.vietnam/context/vn-writing-style.md` | Loaded automatically by `/apply` Step 2 & Step 3 (`application-reviewer`). |
-| `.claude/skills/job-application-assistant/04-job-evaluation.md` | Planned (Phase 3) — +2-line pointer to `.vietnam/evaluation/` & `.vietnam/context/vn-job-evaluation.md` | Loaded automatically by `/rank`, `/apply` Step 1 & Step 3, and `/interview`. |
-| `salary_lookup.py` & `tools/rank_state.py` | Planned (Phase 3) — Additive Vietnamese normalization & legal-form/city aliases | Preserve raw company names and all upstream weights/tests. |
+| `AGENTS.md` | **Applied (Phase 3)** — +2-line pointer to `.vietnam/README.md` | Ensure every agent runtime discovers the Vietnam bilingual layer at session start. |
+| `.claude/skills/job-application-assistant/03-writing-style.md` | **Applied (Phase 3)** — +1-line pointer to `.vietnam/context/vn-writing-style.md` | Loaded automatically by `/apply` Step 2 & Step 3 (`application-reviewer`). |
+| `.claude/skills/job-application-assistant/04-job-evaluation.md` | **Applied (Phase 3)** — +3-line pointer to `.vietnam/evaluation/vn-job-evaluation.md`, `.vietnam/context/vn-market-context.md`, and `.vietnam/reference/vn-salary-guide.md` | Loaded automatically by `/rank`, `/apply` Step 1 & Step 3, and `/interview`. |
+| `salary_lookup.py` & `tools/rank_state.py` | **Applied (Phase 3)** — Additive Vietnamese normalization (`đ`→`d`, legal prefixes/suffixes, Vietnam city aliases) strictly at match time | Preserve raw company names and all upstream weights, gates, and tests. |
 | `README.md` | Planned (Phase 4) — Community Vietnam Adaptation overview & private-clone guide | Entry point for community users. |
 
 ### 2.3. Vietnam-Specific Additive Extensions (Isolated from Upstream)

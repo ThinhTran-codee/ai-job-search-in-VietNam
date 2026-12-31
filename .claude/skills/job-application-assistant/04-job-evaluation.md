@@ -276,3 +276,6 @@ Before writing the application, consider whether the candidate should call the c
 - The call's purpose is **gathering information**, not delivering a pitch
 - Take notes - use what you learn to tailor the application
 - Reference the conversation naturally in the cover letter ("After speaking with [name], I was especially drawn to...")
+
+## Vietnam Market Adaptation
+For job postings in Vietnam, keep the gates, scoring dimensions, and weights above unchanged, and also read `.vietnam/evaluation/vn-job-evaluation.md`, `.vietnam/context/vn-market-context.md`, and `.vietnam/reference/vn-salary-guide.md` for Vietnam-specific deal-breakers (gross/net, 13th-month salary, full vs. minimum-wage social insurance, Saturday schedules, district-level commute), Vietnam company research sources, and HR outreach etiquette.

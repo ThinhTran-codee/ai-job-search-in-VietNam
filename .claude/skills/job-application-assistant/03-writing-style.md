@@ -108,3 +108,4 @@ The cover letter is **not a CV repetition**. It should be forward-looking:
 - Default to the language of the job posting
 - Cover letters in the posting's language should feel natural, not translated
 - Slightly warmer, more personal tone may be acceptable in some languages
+- **Vietnam applications:** When drafting CVs, cover letters, application emails, portal pitches, or recruiter follow-ups in Vietnamese (or for Vietnam-based employers), also read `.vietnam/context/vn-writing-style.md`.
