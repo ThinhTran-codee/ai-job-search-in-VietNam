@@ -32,6 +32,33 @@
   <a href="SETUP.md"><b>Setup guide</b></a>
 </p>
 
+<p align="center">
+  <b>🇻🇳 Vietnam Community Adaptation of <a href="https://github.com/ai-job-search-dev/ai-job-search">ai-job-search</a></b><br>
+  English-first architecture · Bilingual VI/EN CV &amp; cover letter generation · Nationwide Vietnam portals &amp; market intelligence<br>
+  <a href="README.vi.md"><b>📖 Hướng dẫn Tiếng Việt (README.vi.md)</b></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="docs/PORTAL_SUPPORT_MATRIX.md"><b>Portal Matrix</b></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href=".vietnam/README.md"><b>Vietnam Context</b></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="UPSTREAM_COMPATIBILITY.md"><b>Upstream Compatibility</b></a>
+</p>
+
+> [!IMPORTANT]
+> **Using this for your own job search?** Clone it into a **private** repository before running `/setup` (GitHub forks of public repos are always public, and `/setup` writes personal profile data into tracked files). See [README.vi.md](README.vi.md#1-tạo-bản-sao-private-để-dùng-cá-nhân) or [step 1 below](#1-fork-and-clone).
+
+### What the Vietnam Community Adaptation adds
+
+Built strictly on upstream's official extension points with minimal upstream diff (tracked in [UPSTREAM_COMPATIBILITY.md](UPSTREAM_COMPATIBILITY.md)):
+
+- **Vietnamese CV & Cover Letter Templates (`templates/`):** Registered via `/add-template` using bundled **Be Vietnam Pro (SIL OFL)** (`vn-moderncv` 2-page CV and `vn-cover` 1-page cover letter), with `Kerning=Off` ATS Unicode verification and stock English templates kept intact. Switch anytime with `/add-template --use vn-moderncv`, `/add-template --use vn-cover`, or `/add-template --use default`.
+- **Vietnam Job Portals (`.agents/skills/`):** Zero-dependency Bun CLIs with offline fixture tests for **VietnamWorks** (nationwide across 63+ provinces/cities), **ITviec** (IT/Tech, SSR + JSON-LD; live queries require a Vietnam IP), and **LinkedIn VN** (from `community-portals`). Compliant WebSearch fallbacks configured for **TopCV**, **TopDev**, **Glints**, and **CareerViet** — never bypassing WAF, CAPTCHA, or `robots.txt` (see [docs/PORTAL_SUPPORT_MATRIX.md](docs/PORTAL_SUPPORT_MATRIX.md)).
+- **Vietnam Market Intelligence (`.vietnam/`):** Additive context for reading Vietnam JDs, seniority bands, gross/net & 13th-month salary, full vs. minimum-wage social insurance (sourced and dated), district-level commute evaluation, Vietnam company review sources (ITviec Reviews, ReviewCongTy, Anphabe, tax-ID registry), and natural Vietnamese application emails/cover letters — preserving upstream's `30/25/15/30` scoring framework and gates.
+- **Vietnamese Normalization in Python Tools:** `salary_lookup.py` and `tools/rank_state.py` normalize Vietnamese `đ`/`Đ`, legal prefixes/suffixes (`Công ty TNHH`, `Cổ phần`, `JSC`, `Co., Ltd`, `Việt Nam`), and nationwide city aliases (`TP.HCM`/`HCM`/`HCMC`/`Sài Gòn`, `Hà Nội`/`HN`, `Đà Nẵng`) strictly at match time while preserving raw company names.
+- **Community Safety CI:** Dedicated `.github/workflows/vn-community-guards.yml` + `python tools/check_vn_community.py` enforce placeholder integrity, tracked personal-data blocks, PII/secret pattern scans, and Vietnamese LaTeX/ATS smoke tests on this public community repo (automatically skipped on personal private clones).
+
+---
+
 > [!NOTE]
 > This is an independent open-source project and is not affiliated with, endorsed by, sponsored by, or maintained by Anthropic. Anthropic and Claude Code are referenced only to describe the toolchain this workflow uses.
 >

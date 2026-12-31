@@ -44,14 +44,15 @@ This file tracks how `ThinhTran-codee/ai-job-search-in-VietNam` relates to upstr
 | `.claude/skills/job-application-assistant/03-writing-style.md` | **Applied (Phase 3)** — +1-line pointer to `.vietnam/context/vn-writing-style.md` | Loaded automatically by `/apply` Step 2 & Step 3 (`application-reviewer`). |
 | `.claude/skills/job-application-assistant/04-job-evaluation.md` | **Applied (Phase 3)** — +3-line pointer to `.vietnam/evaluation/vn-job-evaluation.md`, `.vietnam/context/vn-market-context.md`, and `.vietnam/reference/vn-salary-guide.md` | Loaded automatically by `/rank`, `/apply` Step 1 & Step 3, and `/interview`. |
 | `salary_lookup.py` & `tools/rank_state.py` | **Applied (Phase 3)** — Additive Vietnamese normalization (`đ`→`d`, legal prefixes/suffixes, Vietnam city aliases) strictly at match time | Preserve raw company names and all upstream weights, gates, and tests. |
-| `README.md` | Planned (Phase 4) — Community Vietnam Adaptation overview & private-clone guide | Entry point for community users. |
+| `README.md` | **Applied (Phase 4)** — Added Vietnam Community Adaptation header & summary pointing to `README.vi.md`, templates, portals, and private-clone guide | Entry point for community users while preserving upstream README below. |
+| `.github/workflows/actions.lock` | **Applied (Phase 4)** — Registered `.github/workflows/vn-community-guards.yml` using only already-pinned `actions/checkout@v7.0.1` and `actions/setup-python@v7.1.0` | Required so upstream `actions-lock` CI job stays green without touching `ci.yml`. |
 
 ### 2.3. Vietnam-Specific Additive Extensions (Isolated from Upstream)
 - `docs/ARCHITECTURE_AUDIT.md`, `docs/VIETNAM_GAP_ANALYSIS.md`, `UPSTREAM_COMPATIBILITY.md` (Phase 0 — committed `a6d7ae5`)
 - `templates/cv/vn-moderncv/`, `templates/cover_letters/vn-cover/`, `tests/test_vn_templates.py` (Phase 1 — committed `c290618`)
-- `.agents/skills/{linkedin-search,itviec-search,vietnamworks-search}/`, `docs/PORTAL_SUPPORT_MATRIX.md` (Phase 2)
-- `.vietnam/{README.md,context/,evaluation/,reference/}` (Phase 3 — isolated from `.claude/skills/job-application-assistant/` numbering)
-- `.github/workflows/vn-community-guards.yml` and `tests/test_vn_*.py` (Phase 3–4)
+- `.agents/skills/{linkedin-search,itviec-search,vietnamworks-search}/`, `docs/PORTAL_SUPPORT_MATRIX.md` (Phase 2 — committed `15a80fe`..`4ceefa0`)
+- `.vietnam/{README.md,context/,evaluation/,reference/}`, `tests/test_vn_market_intelligence.py` (Phase 3 — committed `7a1b1a6`..`5cad5d4`)
+- `README.vi.md`, `tools/check_vn_community.py`, `tests/test_vn_community_guards.py`, `.github/workflows/vn-community-guards.yml` (Phase 4)
 
 ---
 
