@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "code": 200,
+    "message": "Success",
+    "nbHits": 2,
+    "page": 0,
+    "nbPages": 1,
+    "hitsPerPage": 20
+  },
+  "data": [
+    {
+      "jobId": 2147789,
+      "jobTitle": "Senior Backend Engineer (Python / Go)",
+      "companyName": "Công ty Cổ phần Công nghệ Mẫu Việt Nam",
+      "workingLocations": [
+        {
+          "cityId": 24,
+          "cityName": "Ha Noi",
+          "cityNameVI": "Hà Nội",
+          "address": "Quận Cầu Giấy, Hà Nội"
+        }
+      ],
+      "prettySalary": "2,500 - 3,500 USD",
+      "salaryMin": 2500,
+      "salaryMax": 3500,
+      "salaryCurrency": "USD",
+      "approvedOn": "2026-12-30T09:00:00+07:00",
+      "createdOn": "2026-12-29T08:00:00+07:00",
+      "expiredOn": "2027-01-30T23:59:59+07:00",
+      "jobUrl": "https://www.vietnamworks.com/senior-backend-engineer-2147789-jv?utm_source=test",
+      "jobLevel": "Experienced (non-manager)",
+      "jobLevelVI": "Nhân viên",
+      "jobDescription": "<p>Xây dựng hệ thống backend chịu tải cao.</p><ul><li>Thiết kế API REST &amp; gRPC</li><li>Tối ưu PostgreSQL</li></ul>",
+      "jobRequirement": "<p>Tối thiểu 4 năm kinh nghiệm Python hoặc Go.</p>",
+      "benefits": [
+        { "benefitNameVI": "Thưởng", "benefitValue": "Lương tháng 13" },
+        { "benefitNameVI": "Bảo hiểm", "benefitValue": "BHXH full lương" }
+      ],
+      "skills": [
+        { "skillName": "Python" },
+        { "skillName": "PostgreSQL" }
+      ]
+    },
+    {
+      "jobId": 2140001,
+      "jobTitle": "Data Platform Engineer",
+      "companyName": "Example Vietnam Co., Ltd",
+      "workingLocations": [
+        {
+          "cityId": 29,
+          "cityName": "Ho Chi Minh",
+          "cityNameVI": "Hồ Chí Minh",
+          "address": "Quận 1, TP. Hồ Chí Minh"
+        },
+        {
+          "cityId": 17,
+          "cityName": "Da Nang",
+          "cityNameVI": "Đà Nẵng",
+          "address": "Quận Hải Châu, Đà Nẵng"
+        }
+      ],
+      "prettySalary": "Thương lượng",
+      "approvedOn": "2025-01-10T10:00:00+07:00",
+      "expiredOn": "2025-02-10T23:59:59+07:00",
+      "jobUrl": "https://www.vietnamworks.com/data-platform-engineer-2140001-jv",
+      "jobLevel": "Experienced (non-manager)",
+      "jobLevelVI": "Nhân viên",
+      "jobDescription": "<p>Build streaming pipelines.</p>",
+      "jobRequirement": "<p>Spark and Kafka experience.</p>",
+      "benefits": [],
+      "skills": [{ "skillName": "Kafka" }]
+    }
+  ]
+}
