@@ -1,0 +1,67 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Thư ứng tuyển (Cover Letter) - [Tên công ty], [Vị trí]
+%
+% Vietnamese cover letter template using cover_vi.cls and Be Vietnam Pro (SIL OFL).
+% Compiles with xelatex to exactly 1 page, both inside templates/cover_letters/vn-cover/
+% and when drafted into cover_letters/.
+%
+% Lưu ý bố cục: đặt \begin{itemize}...\end{itemize} BÊN NGOÀI \lettercontent{}
+% và bọc trong {\vnbulletfont ... \par} để font danh sách khớp tuyệt đối với nội dung.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\IfFileExists{cover_vi.cls}{%
+  \documentclass[]{cover_vi}%
+}{%
+  \documentclass[]{../templates/cover_letters/vn-cover/cover_vi}%
+}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\rfoot{Trang \thepage \hspace{0pt}}
+\thispagestyle{empty}
+\renewcommand{\headrulewidth}{0pt}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     TIÊU ĐỀ ỨNG VIÊN
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\namesection{}{\Huge{[HỌ VÀ TÊN]}}{%
+  \href{mailto:your.email@example.com}{your.email@example.com} | [+84 XXX XXX XXX] | \urlstyle{same}\href{https://www.linkedin.com/in/yourprofile}{\nolinkurl{https://www.linkedin.com/in/yourprofile}}%
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%     NỘI DUNG THƯ ỨNG TUYỂN
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\currentdate{[Tỉnh/Thành phố], ngày [DD] tháng [MM] năm [YYYY]}
+\lettercontent{Kính gửi [Anh/Chị Tên Người Tuyển Dụng / Bộ phận Tuyển dụng Công ty ...],}
+
+\lettercontent{[Đoạn mở đầu (2-3 câu): nêu rõ vị trí ứng tuyển, nguồn tiếp cận tin tuyển dụng, và kết nối trực tiếp thế mạnh cốt lõi của bạn với bài toán mà đội ngũ đang tìm kiếm.]}
+
+\lettercontent{[Đoạn kinh nghiệm trọng tâm: tóm tắt cách bạn có thể giải quyết các đầu việc chính trong JD, tiếp nối bằng 3-4 gạch đầu dòng cụ thể có số liệu xác thực:]}
+
+{\vnbulletfont
+\begin{tightemize}
+    \item \textbf{[Thành tích nổi bật 1]:} [kết quả cụ thể gắn với số liệu, công nghệ hoặc quy mô thực tế.]
+    \item \textbf{[Thành tích nổi bật 2]:} [kinh nghiệm hoặc dự án đáp ứng trực tiếp yêu cầu bắt buộc của JD.]
+    \item \textbf{[Thành tích nổi bật 3]:} [năng lực bổ trợ cho yêu cầu ưu tiên (nice-to-have) của vị trí.]
+\end{tightemize}\par}
+\vspace{8pt}
+
+\lettercontent{[Đoạn động lực với doanh nghiệp: giải thích vì sao bạn chọn đúng công ty này. Chỉ dẫn thông tin đã tự xác minh (sản phẩm, định hướng kỹ thuật, đội ngũ), tránh viết chung chung.]}
+
+\lettercontent{[Đoạn phù hợp văn hóa và cách làm việc (2-3 câu): nêu phong cách phối hợp, điểm mạnh hành vi và giá trị bạn mang lại cho tập thể.]}
+
+\lettercontent{Tôi rất mong có cơ hội trao đổi sâu hơn trong buổi phỏng vấn về cách kinh nghiệm của tôi có thể đóng góp cho đội ngũ [Tên nhóm / Công ty].}
+
+\begin{flushright}
+% Không thêm \\ cuối dòng trong \closing{} (cover_vi.cls đã tự xuống dòng).
+\closing{Trân trọng,}
+
+\signature{[HỌ VÀ TÊN]}
+\end{flushright}
+
+\end{document}

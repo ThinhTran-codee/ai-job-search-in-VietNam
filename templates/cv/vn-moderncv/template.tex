@@ -1,0 +1,234 @@
+%% Vietnamese CV Template - [YOUR_NAME]
+%% Moderncv (banking style) with bundled Be Vietnam Pro (SIL OFL) for complete
+%% Vietnamese diacritics and clean UTF-8 ATS text extraction.
+%%
+%% Compile with: xelatex -interaction=nonstopmode <file>.tex
+%% Works both inside templates/cv/vn-moderncv/ and when drafted into cv/.
+
+\documentclass[11pt,a4paper,sans]{moderncv}
+\moderncvstyle{banking}
+\moderncvcolor{blue}
+
+% Load Be Vietnam Pro (SIL OFL) for full Vietnamese diacritics (ệ, ộ, ử, ữ, đ/Đ).
+% Resolves fonts/ when compiled inside templates/cv/vn-moderncv/, and
+% ../templates/cv/vn-moderncv/fonts/ when compiled from cv/.
+\usepackage{fontspec}
+\newcommand*{\vnfontpath}{fonts/}
+\IfFileExists{fonts/BeVietnamPro-Regular.ttf}{}{%
+  \renewcommand*{\vnfontpath}{../templates/cv/vn-moderncv/fonts/}%
+}
+\setsansfont[
+  Path = \vnfontpath,
+  Extension = .ttf,
+  Kerning = Off,
+  UprightFont = BeVietnamPro-Regular,
+  ItalicFont = BeVietnamPro-Italic,
+  BoldFont = BeVietnamPro-Bold,
+  BoldItalicFont = BeVietnamPro-BoldItalic,
+]{BeVietnamPro}
+\setmainfont[
+  Path = \vnfontpath,
+  Extension = .ttf,
+  Kerning = Off,
+  UprightFont = BeVietnamPro-Regular,
+  ItalicFont = BeVietnamPro-Italic,
+  BoldFont = BeVietnamPro-Bold,
+  BoldItalicFont = BeVietnamPro-BoldItalic,
+]{BeVietnamPro}
+
+% Preserve upstream moderncv banking blue styling (compatible with moderncv 2.3.1+)
+\renewcommand*{\namefont}{\fontsize{30}{34}\bfseries\upshape}
+\colorlet{firstnamecolor}{color1}
+\colorlet{lastnamecolor}{color1}
+\colorlet{namecolor}{color1}
+\renewcommand*{\sectionstyle}[1]{{\sectionfont\color{color1}#1}}
+
+% Replace FontAwesome circle bullet (maps to U+1F7E4 emoji in ATS text layer)
+% with standard text bullet.
+\renewcommand*{\labelitemi}{\strut\textcolor{color1}{\large\rmfamily\textbullet}}
+
+% Fix moderncv \cventry right-margin overflow inside itemize (\linewidth vs \maincolumnwidth).
+\makeatletter
+\renewcommand*{\cventry}[7][.25em]{%
+  \begin{tabular*}{\linewidth}{l@{\extracolsep{\fill}}r}%
+    \ifboolexpr{%
+      test {\ifstrempty{#4}}
+      and
+      test {\ifstrempty{#5}}}%
+      {}%
+      {{\bfseries #4} & {\bfseries #5}\\}%
+    {\itshape #3\ifstrempty{#6}{}{, #6}} & {\itshape #2}\\%
+  \end{tabular*}%
+  \ifx&#7&%
+  \else{\\%
+    \begin{minipage}{\linewidth}%
+      \small#7%
+    \end{minipage}}\fi%
+  \par\addvspace{#1}}
+\makeatother
+
+\AtEndPreamble{\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=blue,
+    pdftitle={[YOUR_NAME] - CV},
+    pdfpagemode=UseNone,
+}}
+
+\usepackage[scale=0.80]{geometry}
+\usepackage{import}
+\usepackage{needspace}
+
+% Thông tin cá nhân (thứ tự họ tên chuẩn tiếng Việt: Họ + Tên đệm | Tên)
+\name{[Họ và tên đệm]}{[Tên]}
+% Nếu không ghi địa chỉ, hãy XÓA cả dòng \address này (\address{}{}{} gây lỗi biên dịch).
+\address{[Quận/Huyện, Tỉnh/Thành phố, Việt Nam]}{}{}
+\phone[mobile]{[+84 XXX XXX XXX]}
+\email{[your.email@example.com]}
+% In rõ URL dạng văn bản để hệ thống ATS đọc trực tiếp (mỗi URL một dòng).
+\extrainfo{\urlstyle{same}\begin{tabular}[t]{@{}c@{}}\href{[https://linkedin.com/in/your-profile]}{\nolinkurl{[https://linkedin.com/in/your-profile]}}\\\href{[https://github.com/your-username]}{\nolinkurl{[https://github.com/your-username]}}\end{tabular}}
+
+\begin{document}
+
+\makecvtitle
+
+% ============================================================
+%     GIỚI THIỆU (PROFILE STATEMENT)
+% ============================================================
+
+\vspace{4pt}
+\small{[Viết 3-4 dòng giới thiệu ngắn gọn phù hợp trực tiếp với vị trí ứng tuyển. Nêu rõ số năm kinh nghiệm, chuyên môn cốt lõi và kết quả nổi bật nhất. Ví dụ: "Kỹ sư phần mềm với X năm kinh nghiệm xây dựng hệ thống backend chịu tải cao bằng Python và Go. Trực tiếp thiết kế và vận hành các dịch vụ xử lý dữ liệu thời gian thực phục vụ hàng trăm nghìn người dùng tại thị trường Việt Nam."]}
+
+% ============================================================
+%     NĂNG LỰC CHÍNH (CORE COMPETENCIES)
+% ============================================================
+
+\section{Năng lực chính}
+\vspace{1pt}
+\begin{itemize}
+
+\item \textbf{[Nhóm kỹ năng 1]}: [Ngôn ngữ lập trình, framework, công cụ cụ thể.]
+
+\item \textbf{[Nhóm kỹ năng 2]}: [Cơ sở dữ liệu, hệ thống phân tán, điện toán đám mây.]
+
+\item \textbf{[Nhóm kỹ năng 3]}: [Kiểm thử, CI/CD, vận hành và giám sát hệ thống.]
+
+\item \textbf{[Nhóm kỹ năng 4]}: [Kiến thức nghiệp vụ, phương pháp làm việc, phân tích hệ thống.]
+
+\end{itemize}
+
+% ============================================================
+%     KINH NGHIỆM LÀM VIỆC (PROFESSIONAL EXPERIENCE)
+% ============================================================
+
+\section{Kinh nghiệm làm việc}
+\vspace{2pt}
+\begin{itemize}
+
+% Lưu ý ATS: luôn dùng dấu gạch nối ASCII (-) trong khoảng thời gian, KHÔNG dùng --.
+\needspace{5\baselineskip}
+\item{\cventry{[01/2023-Nay]}{[Chức danh công việc]}{[Tên công ty]}{[Tỉnh/Thành phố]}{}{\vspace{1pt}
+\begin{itemize}
+    \item {[Thành tích hoặc trách nhiệm 1 -- nêu cụ thể công nghệ sử dụng và số liệu đo lường được.]}
+    \item {[Thành tích hoặc trách nhiệm 2 -- tác động trực tiếp đến hiệu năng, chi phí hoặc người dùng.]}
+    \item {[Thành tích hoặc trách nhiệm 3 -- phối hợp liên nhóm, thiết kế kiến trúc hoặc hướng dẫn thành viên mới.]}
+    \item {[Thành tích hoặc trách nhiệm 4 -- tối ưu quy trình kỹ thuật hoặc độ ổn định hệ thống.]}
+\end{itemize}}}
+
+\vspace{2pt}
+
+\needspace{5\baselineskip}
+\item{\cventry{[06/2020-12/2022]}{[Chức danh trước đó]}{[Tên công ty trước đó]}{[Tỉnh/Thành phố]}{}{\vspace{1pt}
+\begin{itemize}
+    \item {[Thành tích hoặc trách nhiệm 1 -- gắn với yêu cầu của vị trí mục tiêu.]}
+    \item {[Thành tích hoặc trách nhiệm 2 -- nêu rõ phạm vi đóng góp thực tế.]}
+    \item {[Thành tích hoặc trách nhiệm 3 -- kết quả cụ thể đã triển khai lên môi trường thực tế.]}
+\end{itemize}}}
+
+\vspace{2pt}
+
+\needspace{5\baselineskip}
+\item{\cventry{[06/2018-05/2020]}{[Chức danh ban đầu]}{[Tên công ty ban đầu]}{[Tỉnh/Thành phố]}{}{\vspace{1pt}
+\begin{itemize}
+    \item {[Thành tích hoặc trách nhiệm 1 -- nền tảng kỹ thuật và sản phẩm đã tham gia.]}
+    \item {[Thành tích hoặc trách nhiệm 2 -- bài toán khó đã giải quyết và kết quả đạt được.]}
+\end{itemize}}}
+
+\end{itemize}
+
+% ============================================================
+%     DỰ ÁN TIÊU BIỂU (SELECTED PROJECTS - optional)
+% ============================================================
+
+\needspace{6\baselineskip}
+\section{Dự án tiêu biểu}
+\vspace{1pt}
+\begin{itemize}
+
+\needspace{4\baselineskip}
+\item{\cventry{[01/2024-06/2024]}{[Vai trò trong dự án]}{[Tên dự án]}{[Ngữ cảnh / Mã nguồn mở]}{}{\vspace{1pt}
+\begin{itemize}
+    \item {[Mô tả bài toán, kiến trúc/công nghệ chính và kết quả đo lường được.]}
+    \item {[Liên kết mã nguồn hoặc bản demo (nếu có): \href{[https://github.com/your-username/project]}{\nolinkurl{[https://github.com/your-username/project]}}]}
+\end{itemize}}}
+
+\end{itemize}
+
+% ============================================================
+%     HỌC VẤN (EDUCATION)
+% ============================================================
+
+\needspace{6\baselineskip}
+\section{Học vấn}
+\vspace{1pt}
+\begin{itemize}
+
+\needspace{4\baselineskip}
+\item{\cventry{[2014-2018]}{[Bằng cấp] chuyên ngành [Ngành học]}{[Tên trường đại học]}{[Tỉnh/Thành phố]}{}{\vspace{1pt}
+[Khóa luận tốt nghiệp / GPA (nếu nổi bật) / Các môn học trọng tâm liên quan trực tiếp đến vị trí ứng tuyển.]
+}}
+
+\end{itemize}
+
+% ============================================================
+%     CHỨNG CHỈ (CERTIFICATIONS - optional)
+% ============================================================
+
+\section{Chứng chỉ}
+\vspace{1pt}
+\begin{itemize}
+\item{\textbf{[Tên chứng chỉ]} -- [Tổ chức cấp] ([YYYY]).}
+\end{itemize}
+
+% ============================================================
+%     NGOẠI NGỮ (LANGUAGES)
+% ============================================================
+
+\section{Ngoại ngữ}
+\vspace{1pt}
+\begin{itemize}
+\item {Tiếng Việt (Bản ngữ), Tiếng Anh ([Trình độ thực tế, ví dụ: IELTS 7.0 / Giao tiếp và đọc hiểu tài liệu kỹ thuật]).}
+\end{itemize}
+
+% ============================================================
+%     GIẢI THƯỞNG (HONORS AND AWARDS - optional)
+% ============================================================
+
+\section{Giải thưởng}
+\vspace{1pt}
+\begin{itemize}
+\item{\textbf{[Tên giải thưởng]} -- [Sự kiện / Tổ chức] ([YYYY]).}
+\end{itemize}
+
+% ============================================================
+%     NGƯỜI THAM CHIẾU (REFERENCES)
+% ============================================================
+
+\section{Người tham chiếu}
+\vspace{1pt}
+\begin{itemize}
+\item{Sẵn sàng cung cấp khi được yêu cầu.}
+\end{itemize}
+
+\end{document}
